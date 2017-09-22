@@ -10,3 +10,10 @@ Get-Host | Select Version
 $file = Get-ChildItem -Path GetPs*.ps1
 $file.FullName 
 ```
+### Get Current Dir
+```Powershell
+# Get Command
+$CurrentDir = Split-Path $MyInvocation.MyCommand.Path
+Write-Host $CurrentDir
+#write-output $CurrentDir | out-file -filepath C:\temp\a.txt
+```
