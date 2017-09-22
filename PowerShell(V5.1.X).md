@@ -17,3 +17,12 @@ $CurrentDir = Split-Path $MyInvocation.MyCommand.Path
 Write-Host $CurrentDir
 #write-output $CurrentDir | out-file -filepath C:\temp\a.txt
 ```
+### Move File
+```Powershell
+Move-Item $FileFrom $FolderTo -force
+```
+### Copy File
+```Powershell
+Copy-Item $FileFrom $FolderTo -Recurse
+Copy-Item $FileFrom -Destination "$FolderTo/test2.txt" -Recurse
+```
