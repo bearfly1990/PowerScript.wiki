@@ -94,7 +94,7 @@ public class HttpRequest {
 }
 
 ```
-# Search string in Files/Directory
+### Search string in Files/Directory
 ```Java
 package org.bearfly.tools;
 
@@ -150,7 +150,7 @@ public class FileUtils {
     }
 }
 ```
-# Encode/Decode File
+### Encode/Decode File
 ```Java
     public static void EncodeFile(String src, String target, final int key) throws IOException{
         File srcFile = new File(src);
