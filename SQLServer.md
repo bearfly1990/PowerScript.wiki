@@ -1,4 +1,4 @@
-# Alter DB File
+### Alter DB File
 ```SQL
 ALTER DATABASE DBName SET OFFLINE;
 
@@ -8,7 +8,7 @@ ALTER database DBName MODIFY FILE ( NAME ***, filename='***');
 
 ALTER DATABASE DBName SET ONLINE;
 ```
-# Create Login User
+### Create Login User
 ```SQL
 CREATE LOGIN DBName WITH PASSWORD = 'password', CHECK_POLICY = OFF
 GO
@@ -25,7 +25,7 @@ CREATE LOGIN [NJ\xiche] FROM WINDOWS
 GO
 EXEC master..sp_addsrvrolemember @loginname = N'NJ\xiche', @rolename = N'sysadmin'
 ```
-# Grant Control On Schema
+### Grant Control On Schema
 ```SQL
 GRANT CONTROL ON SCHEMA::PUBREPORT TO DBName;
 ALTER USER [DBName] WITH DEFAULT_SCHEMA = SchemaName;
