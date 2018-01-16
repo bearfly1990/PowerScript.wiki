@@ -26,3 +26,4 @@ I'd like to show you more useful scripts as possible, I'm happy if you would lik
     * [Grant Control On Schema](https://github.com/bearfly1990/PowerScript/wiki/SQLServer#grant-control-on-schema)    
 * [Python3](https://github.com/bearfly1990/PowerScript/wiki/Python3)
     * [Sort Lines in File](https://github.com/bearfly1990/PowerScript/wiki/Python3#sort-lines-in-file)
+    * [Query value in Txt](https://github.com/bearfly1990/PowerScript/wiki/Python3#query-value-in-txt-by-regex--split)
