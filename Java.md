@@ -195,3 +195,137 @@ public class FileUtils {
         }
     }
 ```
+### (JDBC) Compare Tables in different DB
+```Java
+   /**
+     * The main process method to compare two tables with several columns(default is all columns)
+     * @param conn1
+     * @param conn2
+     * @param tableName
+     * @param columns
+     * @throws SQLException
+     */
+    public void compareTable(Connection conn1, Connection conn2, String tableName, String... columns) throws SQLException {
+
+        ResultSet sourceResultSet;
+        ResultSet targetResultSet;
+        sourceResultSet = getResultSet(conn1, tableName, columns);
+        targetResultSet = getResultSet(conn2, tableName, columns);
+
+        Map<Long, String> sourceIdHash = new HashMap<Long, String>();
+        Map<Long, String> targetIdHash = new HashMap<Long, String>();
+
+        try {
+            long rows = 0;
+            do {
+                // from source to target
+                if (sourceResultSet.next()) {
+                    if (targetResultSet.next()) {
+                        // get the hash value for each record
+                        long sourceHash = hash(getRowValues(sourceResultSet, sourceResultSet.getMetaData()));
+                        long targetHash = hash(getRowValues(targetResultSet, targetResultSet.getMetaData()));
+                        // put the hash as KEY and the id in the source table as VALUE
+                        // if there is conflict, increase the hash value (I treat it have 11 conflict at most)
+                        if (sourceIdHash.containsKey(sourceHash)) {
+                            sourceIdHash.put(sourceHash + 1, sourceResultSet.getString(1));
+                        } else {
+                            sourceIdHash.put(sourceHash, sourceResultSet.getString(1));
+                        }
+                        if (targetIdHash.containsKey(targetHash)) {
+                            targetIdHash.put(targetHash + 1, targetResultSet.getString(1));
+                        } else {
+                            targetIdHash.put(targetHash, targetResultSet.getString(1));
+                        }
+                        // remove the map if there is mapped hash code
+                        // remove from the last conflict first, assume 11 at most.
+                        // if the table are totally the same, the code below should work any time
+                        if (targetIdHash.containsKey(sourceHash)) {
+                            for (int i = 10; i >= 0; i--) {
+                                if (targetIdHash.containsKey(sourceHash + i)) {
+                                    targetIdHash.remove(sourceHash + i);
+                                    break;
+                                }
+                            }
+                            for (int i = 10; i >= 0; i--) {
+                                if (sourceIdHash.containsKey(sourceHash + i)) {
+                                    sourceIdHash.remove(sourceHash + i);
+                                    break;
+                                }
+                            }
+                        }
+                        if (sourceIdHash.containsKey(targetHash)) {
+                            for (int i = 10; i >= 0; i--) {
+                                if (targetIdHash.containsKey(targetHash + i)) {
+                                    targetIdHash.remove(targetHash + i);
+                                    break;
+                                }
+                            }
+                            for (int i = 10; i >= 0; i--) {
+                                if (sourceIdHash.containsKey(targetHash + i)) {
+                                    sourceIdHash.remove(targetHash + i);
+                                    break;
+                                }
+                            }
+                        }
+                    } else {
+                        // Add the source row
+                        // if process go here, it means the target table record size is larger than source
+                        long sourceHash = hash(getRowValues(sourceResultSet, sourceResultSet.getMetaData()));
+                        if (sourceIdHash.containsKey(sourceHash)) {
+                            sourceIdHash.put(sourceHash + 1, sourceResultSet.getString(1));
+                        } else {
+                            sourceIdHash.put(sourceHash, sourceResultSet.getString(1));
+                        }
+                    }
+                } else {
+                    if (targetResultSet.next()) {
+                        // Add the target row
+                        // if process go here, it means the target table record size is larger than source
+                        long targetHash = hash(getRowValues(targetResultSet, targetResultSet.getMetaData()));
+                        if (targetIdHash.containsKey(targetHash)) {
+                            targetIdHash.put(targetHash + 1, targetResultSet.getString(1));
+                        } else {
+                            targetIdHash.put(targetHash, targetResultSet.getString(1));
+                        }
+                    } else {
+                        break;
+                    }
+                }
+                if (rows++ % 1000 == 0) {
+                    System.out.println("Rows : " + rows);
+                }
+            } while (true);
+        } finally {
+            closeAll(sourceResultSet);
+            closeAll(targetResultSet);
+        }
+        List<Long> repeatList = new ArrayList<Long>();
+        //remove the same records from target hash map
+        //also add the info to repeatList
+        //print the unique record id in source table
+        for (final Map.Entry<Long, String> mapEntry : sourceIdHash.entrySet()) {
+            if (targetIdHash.containsKey(mapEntry.getKey())) {
+                targetIdHash.remove(mapEntry.getKey());
+                repeatList.add(mapEntry.getKey());
+                continue;
+            }
+            System.out.println("Only in Source : " + mapEntry.getValue());
+        }
+        // print the unique record id in target table
+        for (final Map.Entry<Long, String> mapEntry : targetIdHash.entrySet()) {
+           /* if (sourceIdHash.containsKey(mapEntry.getKey())) {
+                sourceIdHash.remove(mapEntry.getKey());
+                continue;
+            }*/
+            System.out.println("Only in Target : " + mapEntry.getValue());
+        }
+        // remove the repeated record in the source table
+        for(long idKey : repeatList){
+            if(sourceIdHash.containsKey(idKey)){
+                sourceIdHash.remove(idKey);
+            }
+        }
+        System.out.println("In source and not target : " + sourceIdHash.size());
+        System.out.println("In target and not source : " + targetIdHash.size());
+    }
+```
