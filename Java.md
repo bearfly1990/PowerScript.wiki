@@ -25,7 +25,6 @@ public class HttpRequest {
                 for(String key : param.keySet()){
                     urlstr = urlstr + key +"="+ param.get("key");
                 }
-                
             }
             log.debug(urlstr);
             URL url = new URL(urlstr);
