@@ -195,7 +195,8 @@ public class FileUtils {
         }
     }
 ```
-### (JDBC) Compare Tables in different DB
+### Compare Tables in different DB
+[https://github.com/bearfly1990/PowerScript/blob/master/Java/Scripts/DBCompare.md](https://github.com/bearfly1990/PowerScript/blob/master/Java/Scripts/DBCompare.md)
 ```Java
    /**
      * The main process method to compare two tables with several columns(default is all columns)
