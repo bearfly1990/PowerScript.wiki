@@ -15,7 +15,7 @@ Below is the content of the wiki, you could find some useful script.
     * [Http Request Get/Post](https://github.com/bearfly1990/PowerScript/wiki/Java#http-request-getpost)
     * [Search string in Files/Directory](https://github.com/bearfly1990/PowerScript/wiki/Java#search-string-in-filesdirectory)
     * [Encode/Decode File](https://github.com/bearfly1990/PowerScript/wiki/Java#encodedecode-file)
-    * [Compare Tables in different DB](https://github.com/bearfly1990/PowerScript/wiki/Java#Compare-Tables-in different-DB)
+    * [Compare Tables in different DB](https://github.com/bearfly1990/PowerScript/wiki/Java#compare-tables-in-different-db)
 * [Dos](https://github.com/bearfly1990/PowerScript/wiki/Dos)
     * [Get Current Dir](https://github.com/bearfly1990/PowerScript/wiki/Dos#get-current-dir)
     * [Get DateTime](https://github.com/bearfly1990/PowerScript/wiki/Dos#get-date-time)
