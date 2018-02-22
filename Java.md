@@ -232,42 +232,26 @@ public class FileUtils {
                         } else {
                             sourceIdHash.put(sourceHash, sourceResultSet.getString(1));
                         }
+
                         if (targetIdHash.containsKey(targetHash)) {
                             targetIdHash.put(targetHash + 1, targetResultSet.getString(1));
                         } else {
                             targetIdHash.put(targetHash, targetResultSet.getString(1));
                         }
+
                         // remove the map if there is mapped hash code
                         // remove from the last conflict first, assume 11 at most.
                         // if the table are totally the same, the code below should work any time
                         if (targetIdHash.containsKey(sourceHash)) {
-                            for (int i = 10; i >= 0; i--) {
-                                if (targetIdHash.containsKey(sourceHash + i)) {
-                                    targetIdHash.remove(sourceHash + i);
-                                    break;
-                                }
-                            }
-                            for (int i = 10; i >= 0; i--) {
-                                if (sourceIdHash.containsKey(sourceHash + i)) {
-                                    sourceIdHash.remove(sourceHash + i);
-                                    break;
-                                }
-                            }
+                            removeMatchedItem(targetIdHash, sourceHash);
+                            removeMatchedItem(sourceIdHash, sourceHash);
                         }
+
                         if (sourceIdHash.containsKey(targetHash)) {
-                            for (int i = 10; i >= 0; i--) {
-                                if (targetIdHash.containsKey(targetHash + i)) {
-                                    targetIdHash.remove(targetHash + i);
-                                    break;
-                                }
-                            }
-                            for (int i = 10; i >= 0; i--) {
-                                if (sourceIdHash.containsKey(targetHash + i)) {
-                                    sourceIdHash.remove(targetHash + i);
-                                    break;
-                                }
-                            }
+                            removeMatchedItem(targetIdHash, targetHash);
+                            removeMatchedItem(sourceIdHash, targetHash);
                         }
+
                     } else {
                         // Add the source row
                         // if process go here, it means the target table record size is larger than source
@@ -300,6 +284,7 @@ public class FileUtils {
             closeAll(sourceResultSet);
             closeAll(targetResultSet);
         }
+
         List<Long> repeatList = new ArrayList<Long>();
         //remove the same records from target hash map
         //also add the info to repeatList
@@ -312,20 +297,24 @@ public class FileUtils {
             }
             System.out.println("Only in Source : " + mapEntry.getValue());
         }
+
         // print the unique record id in target table
         for (final Map.Entry<Long, String> mapEntry : targetIdHash.entrySet()) {
            /* if (sourceIdHash.containsKey(mapEntry.getKey())) {
                 sourceIdHash.remove(mapEntry.getKey());
                 continue;
             }*/
+
             System.out.println("Only in Target : " + mapEntry.getValue());
         }
+        
         // remove the repeated record in the source table
         for(long idKey : repeatList){
             if(sourceIdHash.containsKey(idKey)){
                 sourceIdHash.remove(idKey);
             }
         }
+
         System.out.println("In source and not target : " + sourceIdHash.size());
         System.out.println("In target and not source : " + targetIdHash.size());
     }
