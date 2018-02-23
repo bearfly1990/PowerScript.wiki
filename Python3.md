@@ -36,7 +36,7 @@ thefile = open(outFile, 'w')
 for item in content1:
 thefile.write("%s \n" % item)
 ```
-### Deploy UVT Test Enviroment
+### Deploy UVT Test Environment
 ```python
 import glob
 import os
