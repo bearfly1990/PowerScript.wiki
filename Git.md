@@ -1,12 +1,14 @@
 <font size=12>**Git**</font> is the same with SVN/CSV as a source code management system. But it's differnt with them, could work at distributed. we could commit at local and will not affect the shared code repository. Git has a lot of features and I list some common usage:
-
+##### 自动使用github用户名和密码提交
+```vim
+git config --global credential.helper store
+```
 ##### Config editor:
 ```vim
 $ export GIT_EDITOR=vim
 or
 $ git config --global core.editor vim
 ```
-o
 ##### Compare tools:
 ```vim
 $ git config --global merge.tool vimdiff
