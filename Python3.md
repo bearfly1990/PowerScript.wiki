@@ -37,6 +37,7 @@ for item in content1:
 thefile.write("%s \n" % item)
 ```
 ### Deploy UVT Test Environment
+This process using the common operation of file and directory, also with the logging module
 ```python
 import glob
 import os
