@@ -34,3 +34,4 @@ Below is the content of the wiki, you could find some useful script.
 * [Python3](https://github.com/bearfly1990/PowerScript/wiki/Python3)
     * [Sort Lines in File](https://github.com/bearfly1990/PowerScript/wiki/Python3#sort-lines-in-file)
     * [Query value in Txt](https://github.com/bearfly1990/PowerScript/wiki/Python3#query-value-in-txt-by-regex--split)
+    * [Deploy UVT](https://github.com/bearfly1990/PowerScript/wiki/Python3#deploy-uvt-test-environment)
