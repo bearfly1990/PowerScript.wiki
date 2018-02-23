@@ -1,151 +1,77 @@
 ### Http Request Get/Post
+[HttpRequest.java](https://github.com/bearfly1990/PowerScript/blob/master/Java/Scripts/HttpRequest.java)
 ```java
-package org.bearfly.tools;
-
-import java.io.BufferedReader;
-import java.io.InputStreamReader;
-import java.io.PrintWriter;
-import java.net.URL;
-import java.net.URLConnection;
-import java.util.List;
-import java.util.Map;
-
-import org.apache.log4j.LogManager;
-import org.apache.log4j.Logger;
-
-
-public class HttpRequest {
-    public static final Logger log = LogManager.getLogger(HttpRequest.class);
-    public static String sendGet(String urlstr, Map<String, String>...params) {
-        String result = "";
-        BufferedReader in = null;
-        urlstr = urlstr + "?";
-        try {
-            for (Map<String, String> param : params) {
-                for(String key : param.keySet()){
-                    urlstr = urlstr + key +"="+ param.get("key");
-                }
-            }
-            log.debug(urlstr);
-            URL url = new URL(urlstr);
-           
-            URLConnection conn = url.openConnection();
-            conn.setRequestProperty("accept", "*/*");
-            conn.setRequestProperty("connection", "Keep-Alive");
-            conn.setRequestProperty("user-agent","JavaSE1.8/Eclipse");
-            conn.connect();
-            Map<String, List<String>> map = conn.getHeaderFields();
-            for (String key : map.keySet()) {
-                log.info(formatOutput(key, 30) + map.get(key));
-            }
-            in = new BufferedReader(new InputStreamReader(conn.getInputStream()));
-            String line;
-            while ((line = in.readLine()) != null) {
-                result += line;
-            }
-            in.close();
-        } catch (Exception e) {
-            e.printStackTrace();
-        }
-        return result;
-    }
-    public static String sendPost(String urlstr, String param) {
-        PrintWriter out = null;
-        BufferedReader in = null;
-        String result = "";
-        try {
-            URL realUrl = new URL(urlstr);
-            URLConnection conn = realUrl.openConnection();
-            conn.setRequestProperty("accept", "*/*");
-            conn.setRequestProperty("connection", "Keep-Alive");
-            conn.setRequestProperty("user-agent","JavaSE1.8/Eclipse");
-            conn.setDoOutput(true);
-            conn.setDoInput(true);
-            out = new PrintWriter(conn.getOutputStream());
-            out.print(param);
-            out.flush();
-            in = new BufferedReader(new InputStreamReader(conn.getInputStream()));
-            String line;
-            while ((line = in.readLine()) != null) {
-                result += line;
-            }
-            out.close();
-            in.close();
-        } catch (Exception e) {
-            e.printStackTrace();
-        }
-      
-        return result;
-    }    
-    public static String formatOutput(String str, int len){
-        if (str != null && str.length() < len){
-            str = str + appendString("-", len - str.length());
-        }
-        return str +"->";
-    }
-    public static String appendString(String str, int factor){
-        StringBuffer result = new StringBuffer("");
-        for(int i = 0; i < factor; i++){
-            result.append(str);
-        }
-        return result.toString();
-    }
+// Get Request
+URL url = new URL(urlstr);
+URLConnection conn = url.openConnection();
+conn.setRequestProperty("accept", "*/*");
+conn.setRequestProperty("connection", "Keep-Alive");
+conn.setRequestProperty("user-agent","JavaSE1.8/Eclipse");
+conn.connect();
+Map<String, List<String>> map = conn.getHeaderFields();
+for (String key : map.keySet()) {
+    log.info(formatOutput(key, 30) + map.get(key));
 }
+in = new BufferedReader(new InputStreamReader(conn.getInputStream()));
+String line;
+while ((line = in.readLine()) != null) {
+    result += line;
+}
+in.close();
+```
+```Java
+
+//Post Request
+URL realUrl = new URL(urlstr);
+URLConnection conn = realUrl.openConnection();
+conn.setRequestProperty("accept", "*/*");
+conn.setRequestProperty("connection", "Keep-Alive");
+conn.setRequestProperty("user-agent","JavaSE1.8/Eclipse");
+conn.setDoOutput(true);
+conn.setDoInput(true);
+out = new PrintWriter(conn.getOutputStream());
+out.print(param);
+out.flush();
+in = new BufferedReader(new InputStreamReader(conn.getInputStream()));
+String line;
+while ((line = in.readLine()) != null) {
+    result += line;
+}
+out.close();
+in.close();
 
 ```
 ### Search string in Files/Directory
+[FileUtils.java](https://github.com/bearfly1990/PowerScript/blob/master/Java/Scripts/FileUtils.java)
 ```Java
-package org.bearfly.tools;
-
-import java.io.BufferedReader;
-import java.io.File;
-import java.io.FileReader;
-import java.io.IOException;
-
-import org.apache.log4j.LogManager;
-import org.apache.log4j.Logger;
-
-public class FileUtils {
-    private final static Logger log = LogManager.getLogger(FileUtils.class);
-    public static void findText(String textSearched, String filePath, Boolean caseSensitive) throws IOException{
-        File root   = new File(filePath);
-        if (root.isDirectory()) {
-            File[] leaves = root.listFiles();
-            for(int i = 0; i < leaves.length;i++){
-                findText(textSearched, leaves[i].getAbsolutePath(), caseSensitive);
-            }
-        }else{
-            BufferedReader br   = new BufferedReader(new FileReader(root));
-            StringBuffer sb     = new StringBuffer("");
-            String lineText     = br.readLine();
-            while(!(lineText == null)){
-                sb.append(lineText);
-                lineText        = br.readLine();
-            }
-            if (caseSensitive){
-                if (sb.toString().contains(textSearched)){
-                    log.info(root.getAbsolutePath());
-                }
-            }else{ 
-                if (sb.toString().toLowerCase().contains(textSearched.toLowerCase())){
-                    log.info(root.getAbsolutePath());
-                }
-            }
-            br.close();
+FileUtils.findText("org.bearfly.tools", "C:/Users/chenx/Desktop/GitSpace", false);
+```
+```Java
+public static void findText(String textSearched, String filePath, Boolean caseSensitive) throws IOException{
+    File root   = new File(filePath);
+    if (root.isDirectory()) {
+        File[] leaves = root.listFiles();
+        for(int i = 0; i < leaves.length;i++){
+            findText(textSearched, leaves[i].getAbsolutePath(), caseSensitive);
         }
-        
-    }
-    public static void findText(String textSearched, String filePath) throws IOException{
-        findText(textSearched, filePath, false);
-    }
-    public static void main(String[] args) {
-        try {
-            FileUtils.findText("org.bearfly.tools", "C:/Users/chenx/Desktop/GitSpace", false);
-//            FileUtils.findText("PowerShell", "C:/Users/chenx/Desktop/aa");
-        } catch (IOException e) {
-            // TODO Auto-generated catch block
-            e.printStackTrace();
+    }else{
+        BufferedReader br   = new BufferedReader(new FileReader(root));
+        StringBuffer sb     = new StringBuffer("");
+        String lineText     = br.readLine();
+        while(!(lineText == null)){
+            sb.append(lineText);
+            lineText        = br.readLine();
         }
+        if (caseSensitive){
+            if (sb.toString().contains(textSearched)){
+                log.info(root.getAbsolutePath());
+            }
+        }else{ 
+            if (sb.toString().toLowerCase().contains(textSearched.toLowerCase())){
+                log.info(root.getAbsolutePath());
+            }
+        }
+        br.close();
     }
 }
 ```
@@ -195,126 +121,35 @@ public class FileUtils {
     }
 ```
 ### Compare Tables in different DB
-[https://github.com/bearfly1990/PowerScript/blob/master/Java/Scripts/DBCompare.md](https://github.com/bearfly1990/PowerScript/blob/master/Java/Scripts/DBCompare.md)
+[DBCompare.md](https://github.com/bearfly1990/PowerScript/blob/master/Java/Scripts/DBCompare.md)
+The Core solution is using the hash to identify the record is matched or not.
 ```Java
-   /**
-     * The main process method to compare two tables with several columns(default is all columns)
-     * @param conn1
-     * @param conn2
-     * @param tableName
-     * @param columns
-     * @throws SQLException
-     */
-    public void compareTable(Connection conn1, Connection conn2, String tableName, String... columns) throws SQLException {
-
-        ResultSet sourceResultSet;
-        ResultSet targetResultSet;
-        sourceResultSet = getResultSet(conn1, tableName, columns);
-        targetResultSet = getResultSet(conn2, tableName, columns);
-
-        Map<Long, String> sourceIdHash = new HashMap<Long, String>();
-        Map<Long, String> targetIdHash = new HashMap<Long, String>();
-
-        try {
-            long rows = 0;
-            do {
-                // from source to target
-                if (sourceResultSet.next()) {
-                    if (targetResultSet.next()) {
-                        // get the hash value for each record
-                        long sourceHash = hash(getRowValues(sourceResultSet, sourceResultSet.getMetaData()));
-                        long targetHash = hash(getRowValues(targetResultSet, targetResultSet.getMetaData()));
-                        // put the hash as KEY and the id in the source table as VALUE
-                        // if there is conflict, increase the hash value (I treat it have 11 conflict at most)
-                        if (sourceIdHash.containsKey(sourceHash)) {
-                            sourceIdHash.put(sourceHash + 1, sourceResultSet.getString(1));
-                        } else {
-                            sourceIdHash.put(sourceHash, sourceResultSet.getString(1));
-                        }
-
-                        if (targetIdHash.containsKey(targetHash)) {
-                            targetIdHash.put(targetHash + 1, targetResultSet.getString(1));
-                        } else {
-                            targetIdHash.put(targetHash, targetResultSet.getString(1));
-                        }
-
-                        // remove the map if there is mapped hash code
-                        // remove from the last conflict first, assume 11 at most.
-                        // if the table are totally the same, the code below should work any time
-                        if (targetIdHash.containsKey(sourceHash)) {
-                            removeMatchedItem(targetIdHash, sourceHash);
-                            removeMatchedItem(sourceIdHash, sourceHash);
-                        }
-
-                        if (sourceIdHash.containsKey(targetHash)) {
-                            removeMatchedItem(targetIdHash, targetHash);
-                            removeMatchedItem(sourceIdHash, targetHash);
-                        }
-
-                    } else {
-                        // Add the source row
-                        // if process go here, it means the target table record size is larger than source
-                        long sourceHash = hash(getRowValues(sourceResultSet, sourceResultSet.getMetaData()));
-                        if (sourceIdHash.containsKey(sourceHash)) {
-                            sourceIdHash.put(sourceHash + 1, sourceResultSet.getString(1));
-                        } else {
-                            sourceIdHash.put(sourceHash, sourceResultSet.getString(1));
-                        }
-                    }
-                } else {
-                    if (targetResultSet.next()) {
-                        // Add the target row
-                        // if process go here, it means the target table record size is larger than source
-                        long targetHash = hash(getRowValues(targetResultSet, targetResultSet.getMetaData()));
-                        if (targetIdHash.containsKey(targetHash)) {
-                            targetIdHash.put(targetHash + 1, targetResultSet.getString(1));
-                        } else {
-                            targetIdHash.put(targetHash, targetResultSet.getString(1));
-                        }
-                    } else {
-                        break;
-                    }
-                }
-                if (rows++ % 1000 == 0) {
-                    System.out.println("Rows : " + rows);
-                }
-            } while (true);
-        } finally {
-            closeAll(sourceResultSet);
-            closeAll(targetResultSet);
-        }
-
-        List<Long> repeatList = new ArrayList<Long>();
-        //remove the same records from target hash map
-        //also add the info to repeatList
-        //print the unique record id in source table
-        for (final Map.Entry<Long, String> mapEntry : sourceIdHash.entrySet()) {
-            if (targetIdHash.containsKey(mapEntry.getKey())) {
-                targetIdHash.remove(mapEntry.getKey());
-                repeatList.add(mapEntry.getKey());
-                continue;
-            }
-            System.out.println("Only in Source : " + mapEntry.getValue());
-        }
-
-        // print the unique record id in target table
-        for (final Map.Entry<Long, String> mapEntry : targetIdHash.entrySet()) {
-           /* if (sourceIdHash.containsKey(mapEntry.getKey())) {
-                sourceIdHash.remove(mapEntry.getKey());
-                continue;
-            }*/
-
-            System.out.println("Only in Target : " + mapEntry.getValue());
-        }
-        
-        // remove the repeated record in the source table
-        for(long idKey : repeatList){
-            if(sourceIdHash.containsKey(idKey)){
-                sourceIdHash.remove(idKey);
-            }
-        }
-
-        System.out.println("In source and not target : " + sourceIdHash.size());
-        System.out.println("In target and not source : " + targetIdHash.size());
+private Object[] getRowValues(final ResultSet resultSet, final ResultSetMetaData resultSetMetaData)
+        throws SQLException {
+    List<Object> rowValues = new ArrayList<Object>();
+    // i = 1 is the column 'id'
+    for (int i = 2; i < resultSetMetaData.getColumnCount(); i++) {
+        rowValues.add(resultSet.getObject(i));
     }
+    return rowValues.toArray(new Object[rowValues.size()]);
+}
+
+private final Long hash(final Object... objects) {
+    StringBuilder builder = new StringBuilder();
+    for (Object object : objects) {
+        builder.append(object);
+    }
+    return hash(builder.toString());
+}
+
+public Long hash(final String string) {
+    // Must be prime of course
+    long seed = 131; // 31 131 1313 13131 131313 etc..
+    long hash = 0;
+    char[] chars = string.toCharArray();
+    for (int i = 0; i < chars.length; i++) {
+        hash = (hash * seed) + chars[i];
+    }
+    return Long.valueOf(Math.abs(hash));
+}    
 ```
