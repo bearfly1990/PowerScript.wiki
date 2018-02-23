@@ -21,7 +21,7 @@ Below is the content of the wiki, you could find some useful script.
     * [Get DateTime](https://github.com/bearfly1990/PowerScript/wiki/Dos#get-date-time)
     * [Copy ShortCut To Desktop](https://github.com/bearfly1990/PowerScript/wiki/Dos#copy-shortcut-to-desktop)
     * [Handle Dir](https://github.com/bearfly1990/PowerScript/wiki/Dos#handle-dir)
-* [SoapUI](https://github.com/bearfly1990/PowerScript/wiki/SoapUI)
+* [SoapUI(Groovy)](https://github.com/bearfly1990/PowerScript/wiki/SoapUI)
     * [Url Sample](https://github.com/bearfly1990/PowerScript/wiki/SoapUI#url-sample)
     * [Get Jsessionid](https://github.com/bearfly1990/PowerScript/wiki/SoapUI#handle-jsessionid)
     * [Get Properties](https://github.com/bearfly1990/PowerScript/wiki/SoapUI#get-properties)
