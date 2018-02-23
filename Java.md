@@ -77,48 +77,48 @@ public static void findText(String textSearched, String filePath, Boolean caseSe
 ```
 ### Encode/Decode File
 ```Java
-    public static void EncodeFile(String src, String target, final int key) throws IOException{
-        File srcFile = new File(src);
-        File tgtFile = new File(target);
-        if(!srcFile.exists()){
-            log.error("Source File Not Exist");
-        }else{
-            if(!tgtFile.exists()){
-                log.info("Target File Not Exist, Is Created Now");
-                tgtFile.createNewFile();
-            }
-            InputStream fis = new FileInputStream(srcFile);
-            OutputStream fos = new FileOutputStream(target);
-            int dataOfFile;
-            while ((dataOfFile = fis.read()) > -1) {
-                fos.write(dataOfFile^key);
-            }
-            fis.close();
-            fos.flush();
-            fos.close();
+public static void EncodeFile(String src, String target, final int key) throws IOException{
+    File srcFile = new File(src);
+    File tgtFile = new File(target);
+    if(!srcFile.exists()){
+        log.error("Source File Not Exist");
+    }else{
+        if(!tgtFile.exists()){
+            log.info("Target File Not Exist, Is Created Now");
+            tgtFile.createNewFile();
         }
-    }
-    public static void DecodeFile(String src, String target, final int key) throws IOException{
-        File srcFile = new File(src);
-        File tgtFile = new File(target);
-        if(!srcFile.exists()){
-            log.error("Encoded File Not Exist");
-        }else{
-            if(!tgtFile.exists()){
-                log.info("Target Decoded File Not Exist, Is Created Now");
-                tgtFile.createNewFile();
-            }
-            InputStream fis = new FileInputStream(srcFile);
-            OutputStream fos = new FileOutputStream(target);
-            int dataOfFile;
-            while ((dataOfFile = fis.read()) > -1) {
-                fos.write(dataOfFile^key);
-            }
-            fis.close();
-            fos.flush();
-            fos.close();
+        InputStream fis = new FileInputStream(srcFile);
+        OutputStream fos = new FileOutputStream(target);
+        int dataOfFile;
+        while ((dataOfFile = fis.read()) > -1) {
+            fos.write(dataOfFile^key);
         }
+        fis.close();
+        fos.flush();
+        fos.close();
     }
+}
+public static void DecodeFile(String src, String target, final int key) throws IOException{
+    File srcFile = new File(src);
+    File tgtFile = new File(target);
+    if(!srcFile.exists()){
+        log.error("Encoded File Not Exist");
+    }else{
+        if(!tgtFile.exists()){
+            log.info("Target Decoded File Not Exist, Is Created Now");
+            tgtFile.createNewFile();
+        }
+        InputStream fis = new FileInputStream(srcFile);
+        OutputStream fos = new FileOutputStream(target);
+        int dataOfFile;
+        while ((dataOfFile = fis.read()) > -1) {
+            fos.write(dataOfFile^key);
+        }
+        fis.close();
+        fos.flush();
+        fos.close();
+    }
+}
 ```
 ### Compare Tables in different DB
 [DBCompare.md](https://github.com/bearfly1990/PowerScript/blob/master/Java/Scripts/DBCompare.md)
