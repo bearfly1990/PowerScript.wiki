@@ -37,6 +37,7 @@ for item in content1:
 thefile.write("%s \n" % item)
 ```
 ### Deploy UVT Test Environment
+[DeployUVT.py](https://github.com/bearfly1990/PowerScript/blob/master/Python3/scripts/DeployUVT.py)
 This process using the common operation of file and directory, also with the logging module
 ```python
 import glob
