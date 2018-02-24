@@ -3,6 +3,10 @@
 ```vim
 git config --global credential.helper store
 ```
+##### 创建SSH Key
+```vim
+$ ssh-keygen -t rsa -C "youremail@example.com"
+```
 ##### Config editor:
 ```vim
 $ export GIT_EDITOR=vim
