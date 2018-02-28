@@ -123,6 +123,9 @@ public static void DecodeFile(String src, String target, final int key) throws I
 ### Compare Tables in different DB
 [DBCompare.md](https://github.com/bearfly1990/PowerScript/blob/master/Java/Scripts/DBCompare.md)
 The Core solution is using the hash to identify the record is matched or not.
+
+另外有一个特殊的数据之间的比较，可以参考:
+[PAMDataCompare.md](https://github.com/bearfly1990/PowerScript/blob/master/Java/Scripts/PAMDataCompare.md)
 ```Java
 private Object[] getRowValues(final ResultSet resultSet, final ResultSetMetaData resultSetMetaData)
         throws SQLException {
