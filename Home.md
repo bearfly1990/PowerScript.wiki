@@ -23,6 +23,7 @@ Below is the content of the wiki, you could find some useful script.
     * [Handle Dir](https://github.com/bearfly1990/PowerScript/wiki/Dos#handle-dir)
     * [Calc Line Num](https://github.com/bearfly1990/PowerScript/wiki/Dos#calculate-lines-of-a-txt-file)
     * [Map Driver and Move Files](https://github.com/bearfly1990/PowerScript/wiki/Dos#map-driver-with-vm-and-copy-files)
+    * [Init Work](https://github.com/bearfly1990/PowerScript/wiki/Dos#init-work)
 * [SoapUI(Groovy)](https://github.com/bearfly1990/PowerScript/wiki/SoapUI)
     * [Url Sample](https://github.com/bearfly1990/PowerScript/wiki/SoapUI#url-sample)
     * [Get Jsessionid](https://github.com/bearfly1990/PowerScript/wiki/SoapUI#handle-jsessionid)
