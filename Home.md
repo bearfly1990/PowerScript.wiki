@@ -17,7 +17,6 @@ Below is the content of the wiki, you could find some useful script.
     * [Encode/Decode File](https://github.com/bearfly1990/PowerScript/wiki/Java#encodedecode-file)
     * [Compare Tables in different DB](https://github.com/bearfly1990/PowerScript/wiki/Java#compare-tables-in-different-db)
 * [Dos](https://github.com/bearfly1990/PowerScript/wiki/Dos)
-    * [Get Current Dir](https://github.com/bearfly1990/PowerScript/wiki/Dos#get-current-dir)
     * [Get DateTime](https://github.com/bearfly1990/PowerScript/wiki/Dos#get-date-time)
     * [Copy ShortCut To Desktop](https://github.com/bearfly1990/PowerScript/wiki/Dos#copy-shortcut-to-desktop)
     * [Handle Dir](https://github.com/bearfly1990/PowerScript/wiki/Dos#handle-dir)
