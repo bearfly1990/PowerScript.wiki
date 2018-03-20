@@ -1,10 +1,3 @@
-### Get Current Dir
-```Batch
-@echo off
-Set currentDir=%~dp0
-echo %currentDir%
-```
-
 ### Get Date Time
 ```Batch
 @echo off
@@ -28,6 +21,8 @@ xcopy /c /d /y "%from1%" "%to%"
 ### Handle Dir
 ```Batch
 @echo off
+Set currentDir=%~dp0
+echo %currentDir%
 Dir
 md test
 rename test Fine
