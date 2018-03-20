@@ -58,3 +58,10 @@ if errorlevel 1 (
     xcopy /s /c /d /y /EXCLUDE:c:\Users\eid\Desktop\uncopy.txt "c:\Users\eid\Desktop\Company" h:\Users\user\Desktop\LocalBK\Company
 )
 ```
+
+### Init Work
+```Batch
+mklink /D %USERPROFILE%\Links\xiche \\Server\folder\xiche
+start \\Server\folder\xiche
+start \\Server\folder\xiche\Notepad++\Notepad++.exe
+```
