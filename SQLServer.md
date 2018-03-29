@@ -30,3 +30,11 @@ EXEC master..sp_addsrvrolemember @loginname = N'NJ\xiche', @rolename = N'sysadmi
 GRANT CONTROL ON SCHEMA::PUBREPORT TO DBName;
 ALTER USER [DBName] WITH DEFAULT_SCHEMA = SchemaName;
 ```
+
+### Remove Single User Mode
+```sql
+sp_who2
+KILL 52
+ALTER DATABASE [Pub_trunk_Testauto] SET MULTI_USER
+GO
+```
