@@ -21,19 +21,20 @@ xcopy /c /d /y "%from1%" "%to%"
 ### Handle Dir
 ```Batch
 @echo off
+cd /d %~dp0
+pushd \\UNC\path
+
 Set currentDir=%~dp0
 echo %currentDir%
-Dir
+
 md test
 rename test Fine
 rd Fine
-Pause
 ```
 
 ### Calculate lines of a txt file
 ```Batch
 @echo off
-cls
 setlocal EnableDelayedExpansion
 set "cmd=findstr /R /N "^^" Trade_15Ports.csv | find /C ":""
 
