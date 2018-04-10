@@ -57,7 +57,10 @@ if errorlevel 1 (
 
 ### Init Work
 ```Batch
-mklink /D %USERPROFILE%\Links\xiche \\Server\folder\xiche
-start \\Server\folder\xiche
-start \\Server\folder\xiche\Notepad++\Notepad++.exe
+@echo off
+net use h: "\\nj.pfs.net\departments\Development\Team Engineering"
+mklink /D %USERPROFILE%\Links\xiche "\\nj.pfs.net\departments\Development\Team Engineering\xiche"
+%SystemRoot%\explorer.exe "\\nj.pfs.net\departments\Development\Team Engineering\xiche"
+xcopy /Y "\\nj.pfs.net\departments\Development\Team Engineering\Notepad++" %USERPROFILE%\Desktop\Notepad++\
+mklink "%USERPROFILE%\Desktop\Notepad++.exe.link" "%USERPROFILE%\Desktop\Notepad++\Notepad++.exe"
 ```
