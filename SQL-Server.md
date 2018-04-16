@@ -30,7 +30,16 @@ EXEC master..sp_addsrvrolemember @loginname = N'NJ\xiche', @rolename = N'sysadmi
 GRANT CONTROL ON SCHEMA::PUBREPORT TO DBName;
 ALTER USER [DBName] WITH DEFAULT_SCHEMA = SchemaName;
 ```
+### Change DB Owner or Remove User
+```sql
+SELECT name FROM  sys.schemas WHERE principal_id = USER_ID('METADP')
+ALTER AUTHORIZATION ON SCHEMA::db_owner TO dbo
+GO
+DROP USER METADP
+GO
 
+EXEC [DB].dbo.sp_changedbowner @loginame = N'loginame', @map = false
+```
 ### Remove Single User Mode
 ```sql
 sp_who2
