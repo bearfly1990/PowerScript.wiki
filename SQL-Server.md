@@ -56,8 +56,12 @@ ALTER DATABASE E1 MODIFY NAME = E2
 ALTER DATABASE E2 SET MULTI_USER
 ```
 
-### When DB is "Restoring..."
+### Backup And Restore DB
 ```sql
+BACKUP DATABASE MyDatabase
+TO DISK = 'D:\\SQLBackup\\****.bak'
+WITH INIT --overwrite existing
+
 dbcc detachdb(METPDI)
 RESTORE DATABASE METPDI FROM DISK = 'D:\\xxx\\xxx.bak'
 WITH REPLACE, RECOVERY
