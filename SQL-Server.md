@@ -62,7 +62,10 @@ BACKUP DATABASE MyDatabase
 TO DISK = 'D:\\SQLBackup\\****.bak'
 WITH INIT --overwrite existing
 
-dbcc detachdb(METPDI)
-RESTORE DATABASE METPDI FROM DISK = 'D:\\xxx\\xxx.bak'
+ALTER DATABASE xxx
+SET SINGLE_USER WITH ROLLBACK IMMEDIATE
+dbcc detachdb(xxx)
+RESTORE DATABASE xxx FROM DISK = 'D:\\xxx\\xxx.bak'
 WITH REPLACE, RECOVERY
+ALTER DATABASE xxx SET MULTI_USER
 ```
