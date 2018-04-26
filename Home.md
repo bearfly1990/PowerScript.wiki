@@ -9,3 +9,4 @@ Below is the content of the wiki, you could find some useful script.
 * [SoapUI(Groovy)](https://github.com/bearfly1990/PowerScript/wiki/SoapUI)
 * [SqlServer](https://github.com/bearfly1990/PowerScript/wiki/SQLServer)
 * [Python3](https://github.com/bearfly1990/PowerScript/wiki/Python3)
+* [Linux](https://github.com/bearfly1990/PowerScript/wiki/Linux)
