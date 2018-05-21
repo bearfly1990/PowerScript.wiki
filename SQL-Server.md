@@ -68,6 +68,19 @@ dbcc detachdb(xxx)
 RESTORE DATABASE xxx FROM DISK = 'D:\\xxx\\xxx.bak'
 WITH REPLACE, RECOVERY
 ALTER DATABASE xxx SET MULTI_USER
+
+ALTER DATABASE xxx
+SET SINGLE_USER WITH ROLLBACK IMMEDIATE
+dbcc detachdb(xxx)
+RESTORE DATABASE xxxFROM DISK = '\\172.16.11.23\xxx\xxx.bak'
+WITH REPLACE, RECOVERY,
+MOVE 'PAMSQLSP1Prm01'   TO 'E:\Data\xxx1.mdf',
+MOVE 'PAMSQLSP1data01'  TO 'E:\Data\xxx2.mdf', 
+MOVE 'PAMSQLSP1Index01' TO 'E:\Data\xxx3.mdf', 
+MOVE 'PAMSQLSP1log01'   TO 'E:\Data\xxx4.ldf'
+ALTER DATABASE xxxSET MULTI_USER
+use xxx
+EXEC sp_changedbowner 'xxx'; 
 ```
 ### Check Records Updates
 ```sql
