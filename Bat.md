@@ -64,3 +64,9 @@ mklink /D %USERPROFILE%\Links\xiche "\\nj.pfs.net\departments\Development\Team E
 xcopy /Y "\\nj.pfs.net\departments\Development\Team Engineering\Notepad++" %USERPROFILE%\Desktop\Notepad++\
 mklink "%USERPROFILE%\Desktop\Notepad++.exe.link" "%USERPROFILE%\Desktop\Notepad++\Notepad++.exe"
 ```
+
+### RDP Could Not Copy/Paste
+```Batch
+taskkill -im rdpclip.exe -f
+rdpclip
+```
