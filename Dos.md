@@ -68,5 +68,6 @@ mklink "%USERPROFILE%\Desktop\Notepad++.exe.link" "%USERPROFILE%\Desktop\Notepad
 ### RDP Could Not Copy/Paste
 ```Batch
 taskkill -im rdpclip.exe -f
+taskkill /f /im iexplore.exe /t 
 rdpclip
 ```
