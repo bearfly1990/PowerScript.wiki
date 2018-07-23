@@ -85,3 +85,19 @@ echo start the services in pfs-pamrepqa01
 sc \\ServerName start "Service Name [TESTAUTO]" 
 timeout 60
 ```
+
+### CD to UNC Path
+```
+@echo off
+IF EXIST "\\xxx\xxx\Python36" SET PATH=%PATH%;"\\xxx\xxx\Python36"
+cd "%~dp0" && (
+    echo CD to %cd%.
+) || (
+    echo Map Path to T:
+    net use T: /delete /y
+    net use T: "%~dp0."
+    cd /d T:
+)
+python SearchStringInFiles.py
+paus
+```
