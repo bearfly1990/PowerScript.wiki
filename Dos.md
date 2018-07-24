@@ -101,3 +101,22 @@ cd "%~dp0" && (
 python SearchStringInFiles.py
 paus
 ```
+
+### Restart Progress
+```batch
+@echo off
+CD /d C:\HostProxy800\HostProxy\
+echo check HostProxy.exe
+tasklist /FI "IMAGENAME eq HostProxy.exe" 2>NUL | find /I /N "HostProxy.exe">NUL
+if "%ERRORLEVEL%"=="0" (
+    echo HostProxy.exe is running...
+    echo restart HostProxy.exe...
+    taskkill /f /im HostProxy.exe /t 
+    HostProxy.exe
+) else (
+    echo HostProxy.exe is not running...
+    echo start HostProxy.exe...
+    HostProxy.exe
+)
+pause
+```
