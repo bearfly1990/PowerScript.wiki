@@ -171,3 +171,9 @@ removeColumns(file_in, file_out, file_map)
 
 ### Replace Json str by json lib
 * [replaceJsonStr.py](https://github.com/bearfly1990/PowerScript/blob/master/Python3/json/replaceJsonStr.py)
+
+### Using python lib
+```python
+import sys
+sys.path.insert(0, r'\\nj.pfs.net\departments\Development\Team Engineering\xiche\pythonlib')
+```
