@@ -120,3 +120,10 @@ if "%ERRORLEVEL%"=="0" (
 )
 pause
 ```
+
+### Add user to administrator
+```batch
+net localgroup administrators corp\e653129 /add
+net localgroup administrators corp\e653481 /add
+pause
+```
