@@ -177,3 +177,6 @@ removeColumns(file_in, file_out, file_map)
 import sys
 sys.path.insert(0, r'\\nj.pfs.net\departments\Development\Team Engineering\xiche\pythonlib')
 ```
+
+### create_cpu_ram_monitor_excel
+[Demo](https://github.com/bearfly1990/PowerScript/blob/master/Python3/scripts/create_cpu_ram_monitor_excel.py)
