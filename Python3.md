@@ -1,4 +1,18 @@
+<!-- TOC -->
+
+- [Sort Lines in File](#sort-lines-in-file)
+- [Query value in Txt by Regex / Split](#query-value-in-txt-by-regex--split)
+- [Deploy UVT Test Environment](#deploy-uvt-test-environment)
+- [Get/Remove CSV Columns](#getremove-csv-columns)
+- [System Monitor](#system-monitor)
+- [Replace Json str by json lib](#replace-json-str-by-json-lib)
+- [Using python lib](#using-python-lib)
+- [create_cpu_ram_monitor_excel](#create_cpu_ram_monitor_excel)
+- [get process information](#get-process-information)
+
+<!-- /TOC -->
 ### Sort Lines in File
+
 ```python
 with open("in.txt") as f:
     content = f.readlines()
@@ -9,18 +23,20 @@ outfile = open('out.txt', 'w')
 for item in content:
     outfile.write("%s\n" % item)
 ```
+
 ### Query value in Txt by Regex / Split
+
 ```python
 import sys
 import re
 
 inFile  = "in.txt"#sys.argv[1]
-outFile = "out.txt"#sys.argv[2] 
+outFile = "out.txt"#sys.argv[2]
 print(inFile + " -- " + outFile)
 with open(inFile) as f:
     content1 = f.readlines()
 # Get out key ~ value approximately
-content1 = [x[11:21].strip() + "~"+ x[81:96] for x in content1 if x[11:21].strip()] 
+content1 = [x[11:21].strip() + "~"+ x[81:96] for x in content1 if x[11:21].strip()]
 # Remove empty key string
 content1 = [x for x in content1 if not (' ' in x.split("~")[0])]
 # Remove special key string with _____ or -------
@@ -36,9 +52,12 @@ thefile = open(outFile, 'w')
 for item in content1:
 thefile.write("%s \n" % item)
 ```
+
 ### Deploy UVT Test Environment
+
 [DeployUVT.py](https://github.com/bearfly1990/PowerScript/blob/master/Python3/scripts/DeployUVT.py)
 This process using the common operation of file and directory, also with the logging module
+
 ```python
 import glob
 import os
@@ -82,8 +101,11 @@ def __main__():
         logging.error(e)
 __main__()
 ```
+
 ### Get/Remove CSV Columns
+
 [getExpectedColumns.py](https://github.com/bearfly1990/PowerScript/blob/master/Python3/scripts/csv/getExpectedColumns.py)
+
 ```python
 import csv
 
@@ -97,21 +119,21 @@ def del_cvs_col(fname, newfname, idxs, delimiter=','):
         writer = csv.writer(csvout, delimiter=delimiter)
         rows = (tuple(item for idx, item in enumerate(row) if idx not in idxs) for row in reader)
         writer.writerows(rows)  
-        
+
 def removeNotMappedColumn(sourceCSVPath, targetCSVPath, expectedColumnsPath):
     csvFile = open(sourceCSVPath, "r")
     expectedColumns = []
     sourceColumns = []
     result = []
-    
+
     with open(expectedColumnsPath) as f:
         expectedColumns = f.read().splitlines()
-        
+
     reader = csv.reader(csvFile)
     for row in reader:
         sourceColumns = row
         break;
-        
+
     for idx, item_csv in enumerate(sourceColumns):
         keyExist = False
         for item_key in expectedColumns:
@@ -121,10 +143,12 @@ def removeNotMappedColumn(sourceCSVPath, targetCSVPath, expectedColumnsPath):
         if not keyExist:
            result.append(idx)
     del_cvs_col(sourceCSVPath, targetCSVPath, result, ',')
-    
+
 removeNotMappedColumn(file_input, file_output, file_expectedColumns)
 ```
+
 [removeCSVColumns.py](https://github.com/bearfly1990/PowerScript/blob/master/Python3/scripts/csv/removeCSVColumns.py)
+
 ```python
 import csv
 
@@ -138,21 +162,21 @@ def del_cvs_col(fname, newfname, idxs, delimiter=','):
         writer = csv.writer(csvout, delimiter=delimiter)
         rows = (tuple(item for idx, item in enumerate(row) if idx not in idxs) for row in reader)
         writer.writerows(rows)  
-        
+
 def removeColumns(sourceCSVPath, targetCSVPath, columnsNeedRemovedPath):
     csvFile = open(sourceCSVPath, "r")
     columnsNeedRemoved = []
     sourceColumns = []
     result = []
-    
+
     with open(columnsNeedRemovedPath) as f:
         columnsNeedRemoved = f.read().splitlines()
-        
+
     reader = csv.reader(csvFile)
     for row in reader:
         sourceColumns = row
         break;
-        
+
     for idx, item_csv in enumerate(sourceColumns):
         keyExist = False
         for item_key in columnsNeedRemoved:
@@ -162,26 +186,32 @@ def removeColumns(sourceCSVPath, targetCSVPath, columnsNeedRemovedPath):
         if keyExist:
            result.append(idx)
     del_cvs_col(sourceCSVPath, targetCSVPath, result, ',')
-    
+
 removeColumns(file_in, file_out, file_map)
 ```
+
 ### System Monitor
-* [Demo](https://github.com/bearfly1990/PowerScript/tree/master/Python3/SystemMonitor)
-* [LineChart](https://github.com/bearfly1990/PowerScript/blob/master/Python3/openpyxl/create_excel_linechart.py)
+
+- [Demo](https://github.com/bearfly1990/PowerScript/tree/master/Python3/SystemMonitor)
+- [LineChart](https://github.com/bearfly1990/PowerScript/blob/master/Python3/openpyxl/create_excel_linechart.py)
 
 ### Replace Json str by json lib
-* [replaceJsonStr.py](https://github.com/bearfly1990/PowerScript/blob/master/Python3/json/replaceJsonStr.py)
+
+- [replaceJsonStr.py](https://github.com/bearfly1990/PowerScript/blob/master/Python3/json/replaceJsonStr.py)
 
 ### Using python lib
+
 ```python
 import sys
 sys.path.insert(0, r'\\nj.pfs.net\departments\Development\Team Engineering\xiche\pythonlib')
 ```
 
 ### create_cpu_ram_monitor_excel
+
 [Demo](https://github.com/bearfly1990/PowerScript/blob/master/Python3/scripts/create_cpu_ram_monitor_excel.py)
 
 ### get process information
+
 ```python
 import psutil
 import csv
@@ -196,7 +226,7 @@ try:
     pass
 except subprocess.CalledProcessError as e:
     raise RuntimeError("command '{}' return with error (code {}): {}".format(e.cmd, e.returncode, e.output))
-    
+
 tasks = csv.DictReader(subprocess.check_output("tasklist /fo csv").splitlines())
 # print(tasks)
 def get_processes_running():
@@ -221,16 +251,15 @@ for process in processes:
     print(ps.cpu_percent(interval=1.0))
 
 def processinfo(processName):
-    pids = psutil.pids()     #获取主机所有的PID
+    pids = psutil.pids()
     pids_return = []
-    for pid in pids:           #对所有PID进行循环
-        p = psutil.Process(pid)    #实例化进程对象
-        if p.name() == processName:     #判断实例进程名与输入的进程名是否一致（判断进程是否存活）
-            pids_return.append(pid)     #返回1，进程存活
+    for pid in pids:
+        p = psutil.Process(pid)
+        if processName.lower() in p.name().lower() :
+            pids_return.append(pid)
     return pids_return
 
 for pid in processinfo("code.exe"):
-    # print(process["pid"], process["mem_usage"])
     ps = psutil.Process(pid)  
-    print(ps.cpu_percent(interval=1.0))
+    print(ps.cpu_percent(interval=1.0), ps.memory_percent())
 ```
