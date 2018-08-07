@@ -212,4 +212,11 @@ def get_processes_running():
                         "mem_usage":m.group(5)
                         })
     return p
+
+processes = get_processes_running()
+
+for process in processes:
+    # print(process["pid"], process["mem_usage"])
+    ps = psutil.Process(int(process["pid"]))  
+    print(ps.cpu_percent(interval=1.0))
 ```
