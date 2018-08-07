@@ -219,4 +219,18 @@ for process in processes:
     # print(process["pid"], process["mem_usage"])
     ps = psutil.Process(int(process["pid"]))  
     print(ps.cpu_percent(interval=1.0))
+
+def processinfo(processName):
+    pids = psutil.pids()     #获取主机所有的PID
+    pids_return = []
+    for pid in pids:           #对所有PID进行循环
+        p = psutil.Process(pid)    #实例化进程对象
+        if p.name() == processName:     #判断实例进程名与输入的进程名是否一致（判断进程是否存活）
+            pids_return.append(pid)     #返回1，进程存活
+    return pids_return
+
+for pid in processinfo("code.exe"):
+    # print(process["pid"], process["mem_usage"])
+    ps = psutil.Process(pid)  
+    print(ps.cpu_percent(interval=1.0))
 ```
