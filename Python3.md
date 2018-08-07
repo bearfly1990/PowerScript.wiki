@@ -180,3 +180,36 @@ sys.path.insert(0, r'\\nj.pfs.net\departments\Development\Team Engineering\xiche
 
 ### create_cpu_ram_monitor_excel
 [Demo](https://github.com/bearfly1990/PowerScript/blob/master/Python3/scripts/create_cpu_ram_monitor_excel.py)
+
+### get process information
+```python
+import psutil
+import csv
+import re
+import os
+from subprocess import check_output
+import subprocess
+try:
+    # a = subprocess.check_output("tasklist  /FI \"imagename eq java.exe\"",shell=True,stderr=subprocess.STDOUT)
+    # print(a.decode("utf-8").split("\r\n"))
+    # print(str(a).split("\r\n"))
+    pass
+except subprocess.CalledProcessError as e:
+    raise RuntimeError("command '{}' return with error (code {}): {}".format(e.cmd, e.returncode, e.output))
+    
+tasks = csv.DictReader(subprocess.check_output("tasklist /fo csv").splitlines())
+# print(tasks)
+def get_processes_running():
+    tasks = subprocess.check_output("tasklist  /FI \"imagename eq java.exe\" /FI \"username eq system\"").decode("utf-8").split("\r\n")
+    p = []
+    for task in tasks:
+        m = re.match("(.+?) +(\d+) (.+?) +(\d+) +(\d+.* K).*",task)
+        if m is not None:
+            p.append({"image":m.group(1),
+                        "pid":m.group(2),
+                        "session_name":m.group(3),
+                        "session_num":m.group(4),
+                        "mem_usage":m.group(5)
+                        })
+    return p
+```
