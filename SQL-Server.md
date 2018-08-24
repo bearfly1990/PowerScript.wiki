@@ -82,6 +82,10 @@ ALTER DATABASE xxxSET MULTI_USER
 use xxx
 EXEC sp_changedbowner 'xxx'; 
 ```
+#### RESTORE WITH RESTART
+```sql
+RESTORE WITH RESTART
+```
 ### Check Records Updates
 ```sql
 DECLARE @before int
