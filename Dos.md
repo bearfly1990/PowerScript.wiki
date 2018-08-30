@@ -127,3 +127,8 @@ net localgroup administrators corp\e653129 /add
 net localgroup administrators corp\e653481 /add
 pause
 ```
+
+### Map Folder as a Driver
+```batch
+subst U: c:\XXX
+```
