@@ -138,3 +138,8 @@ $ git merge branchname
 ```
 #### 杂项：
 某些文件不需要让Git去track，可以在`.gitignore`中设置忽略这些文件。
+
+##### .md等一些文档下不了
+```vim
+git lfs install --skip-smudge
+```
