@@ -15,7 +15,7 @@
         - [Add user to administrator](#add-user-to-administrator)
         - [Map Folder as a Driver](#map-folder-as-a-driver)
         - [Kill Task with Username](#kill-task-with-username)
-
+        - [Add folder to path](#add-folder-to-path)
 <!-- /TOC -->
 
 # CMD/Batch Scripts
@@ -177,4 +177,10 @@ subst U: c:\XXX
 
 ```batch
 taskkill /F /T /IM foo.exe /FI "USERNAME eq target_user"
+```
+
+### Add folder to path
+
+```batch
+setx /M path "%path%;C:\your\path\here\"
 ```
