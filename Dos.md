@@ -120,6 +120,7 @@ timeout 60
 echo start the services in pfs-pamrepqa01
 sc \\ServerName start "Service Name [TESTAUTO]"
 timeout 60
+sc \\server config ServiceName obj= Domain\user password= pass
 ```
 
 ### CD to UNC Path
