@@ -119,3 +119,10 @@ ORDER BY    DBName ASC
  
 DROP TABLE #sp_who2
 ```
+### Get File Name from full path
+```sql
+select TestVersion, RIGHT(APPVersion, CHARINDEX('\', REVERSE(APPVersion))-1) APPVersion, Computer, TotalTimeMinutes, 
+RIGHT(TestCaseName, CHARINDEX('\', REVERSE(TestCaseName))-1) TestCaseName, CostTimeMinutes, FailedLoadProcess
+from TestResult TR, TestDetail TD, TestCase TC
+where TD.TestResultID = TR.ID and TD.TestCaseID = TC.ID and TestVersion = 'xxxx'
+``` 
