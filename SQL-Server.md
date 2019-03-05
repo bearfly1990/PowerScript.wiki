@@ -126,3 +126,13 @@ RIGHT(TestCaseName, CHARINDEX('\', REVERSE(TestCaseName))-1) TestCaseName, CostT
 from TestResult TR, TestDetail TD, TestCase TC
 where TD.TestResultID = TR.ID and TD.TestCaseID = TC.ID and TestVersion = 'xxxx'
 ``` 
+
+### Count workdays in one month
+```sql
+update @Table_MonthPeriod 
+set WorkDayNums = 
+    (DATEDIFF(dd, StartDate, EndDate) + 1)
+    -(DATEDIFF(wk, StartDate, EndDate) * 2)
+    -(case when DATENAME(dw, StartDate) = 'Sunday' then 1 else 0 end)
+    -(case when DATENAME(dw, EndDate) = 'Saturday' then 1 else 0 end)	
+```
