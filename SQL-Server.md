@@ -17,7 +17,7 @@ Use DBName;
 GO
 IF NOT EXISTS(SELECT * FROM sys.database_principals WHERE name = N'DBName')
 BEGIN
-    CREATE USER [UserName] FOR LOGIN [DBName]
+    CREATE USER [UserName] FOR LOGIN [UserName]
     EXEC sp_addrolemember N'db_owner', N'DBName'
 END;
 
