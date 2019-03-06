@@ -15,9 +15,9 @@ GO
 
 Use DBName;
 GO
-IF NOT EXISTS(SELECT * FROM sys.database_principals WHERE name = N'Pub52_QA')
+IF NOT EXISTS(SELECT * FROM sys.database_principals WHERE name = N'DBName')
 BEGIN
-    CREATE USER [DBName] FOR LOGIN [DBName]
+    CREATE USER [UserName] FOR LOGIN [DBName]
     EXEC sp_addrolemember N'db_owner', N'DBName'
 END;
 
