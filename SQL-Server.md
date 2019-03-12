@@ -1,3 +1,7 @@
+### Run SQL File
+```sql
+sqlcmd -S servername -i script.sql
+```
 ### Alter DB File
 ```SQL
 ALTER DATABASE DBName SET OFFLINE;
